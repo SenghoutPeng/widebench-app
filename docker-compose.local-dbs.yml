@@ -1,0 +1,28 @@
+# Optional local development database clusters for integration testing.
+# Keep production cloud databases independent from the WideBench control plane.
+services:
+  cassandra:
+    image: cassandra:5.0.9
+    container_name: widebench-local-cassandra
+    ports:
+      - "9042:9042"
+    environment:
+      HEAP_NEWSIZE: "128M"
+      MAX_HEAP_SIZE: "1024M"
+
+  scylladb:
+    image: scylladb/scylla:2026.1
+    container_name: widebench-local-scylla
+    ports:
+      - "9043:9042"
+      - "9180:9180"
+    command: --smp 1 --memory 750M --overprovisioned 1
+
+  hbase:
+    image: harisekhon/hbase:2.1
+    container_name: widebench-local-hbase
+    ports:
+      - "2181:2181"
+      - "16010:16010"
+      - "16020:16020"
+

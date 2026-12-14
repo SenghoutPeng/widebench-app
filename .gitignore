@@ -1,0 +1,29 @@
+# Go binaries & local data
+backend/bin/
+backend/widebench
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+
+# Frontend dependencies & build
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+
+# Benchmark outputs & exports
+results/
+exports/
+*.csv
+*.pdf
+
+# Env & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

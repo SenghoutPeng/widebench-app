@@ -1,0 +1,20 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: widebench
+    static_configs:
+      - targets: ['backend:8080']
+
+  # Add your remote AWS EC2 / DigitalOcean private VPC node_exporter targets below.
+  - job_name: database_nodes
+    static_configs:
+      - targets:
+          # HBase nodes
+          - '10.0.0.10:9100'
+          # Cassandra nodes
+          - '10.0.0.11:9100'
+          # ScyllaDB nodes
+          - '10.0.0.12:9100'
+
